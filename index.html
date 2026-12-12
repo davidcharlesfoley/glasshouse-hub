@@ -417,6 +417,13 @@
     reconcileKeys();
     const savedTab = localStorage.getItem(ACTIVE_TAB_KEY);
     if (savedTab === 'sheetvault') switchWorkspace('sheetvault');
+    window.addEventListener('hashchange', () => {
+      applyHashSetup();
+      reconcileKeys();
+      notifyFramesKeyChanged();
+      const nextTab = localStorage.getItem(ACTIVE_TAB_KEY);
+      if (nextTab === 'sheetvault' || nextTab === 'glasshouse') switchWorkspace(nextTab);
+    });
   </script>
 </body>
 </html>
