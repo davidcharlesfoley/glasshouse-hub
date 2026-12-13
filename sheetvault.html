@@ -733,8 +733,8 @@
               <code id="f-fname">2026-12-12_Toolshed-Walkthrough.png</code>
             </div>
             <div class="field">
-              <label for="f-notes">Readable Text (AI Transcript &amp; Notes)</label>
-              <textarea id="f-notes" rows="6" placeholder="AI will fill in the readable text from your photo here — you can edit or add notes anytime…"></textarea>
+              <label for="f-notes">Essential Info (Pared-Down AI Summary &amp; Notes)</label>
+              <textarea id="f-notes" rows="6" placeholder="AI will pull out just the essential information (key points, dates, and actions) — you can edit or add notes anytime…"></textarea>
             </div>
             <label style="display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink-secondary);cursor:pointer;">
               <input id="f-auto-dl" type="checkbox" style="accent-color:var(--accent)" />
@@ -807,7 +807,7 @@
               <div class="field"><label>Date</label><input id="d-date" type="date" /></div>
             </div>
             <div class="field"><label>Sheet Label</label><input id="d-label" type="text" placeholder="Optional label" /></div>
-            <div class="field"><label>Readable Text / Transcript</label><textarea id="d-notes" rows="7" placeholder="Tap '✨ Read Photo with AI' on the left to turn this photo into readable text…"></textarea></div>
+            <div class="field"><label>Essential Info (Pared-Down Summary &amp; Notes)</label><textarea id="d-notes" rows="7" placeholder="Tap '✨ Read Photo with AI' on the left to extract just the essential info…"></textarea></div>
             <div class="modal-foot">
               <button type="button" id="d-del" class="btn btn-danger" style="margin-right:auto;">Delete</button>
               <button type="submit" class="btn btn-primary">Save Changes</button>
@@ -1236,12 +1236,16 @@
         keywords: h.keywords || ""
       }));
       const prompt = [
-        `You are reading a photographed or scanned written sheet for a UK user (today is ${TODAY}).`,
-        `1. Transcribe ALL handwritten and printed text cleanly and faithfully into readable plain text, preserving headings, bullet points, checkmarks, names, numbers, and notes.`,
+        `You are reading a photographed or scanned written sheet for a UK nursery/glasshouse user (today is ${TODAY}).`,
+        `1. Produce a PARED-DOWN, essentials-only version in "transcript":`,
+        `   - IGNORE and SKIP all standard printed form headers, instructions, blank boxes, empty/unticked rows, footers, and boilerplate.`,
+        `   - Extract ONLY the essential filled-in, ticked, or handwritten information (dates, names, zones/benches, plant varieties, quantities, key checks, and handwritten notes).`,
+        `   - Format it as short, crisp plain-text bullet points starting with "• " (typically 3–8 short bullets). Put any faults, repairs, pests, low stock, or follow-up actions at the bottom prefixed with "⚠ ".`,
+        `   - Be concise, accurate, and plain UK English — no filler or repetition.`,
         `2. Look for any date written on the sheet. Remember UK date format is DD/MM/YYYY (for example 11/12/2026 means 2026-12-11, 11 December 2026). Convert to YYYY-MM-DD or null if no date is written.`,
         `3. Pick the best matching category from these existing headings: ${JSON.stringify(headingsInfo)}. If one fits, set "suggested_heading" to its EXACT "name". If none fits well, set "suggested_heading" to null and suggest a short 2-3 word name in "new_heading_suggestion".`,
         `4. Suggest a short 2-5 word "suggested_title" (like "Morning Check" or "Weekly Timesheet").`,
-        `5. Write a 1-2 sentence plain-English "summary" and list any repairs, faults, low stock, pests, or follow-ups in "action_items".`,
+        `5. Write a 1-sentence plain-English "summary" and list any repairs, faults, low stock, pests, or follow-ups in "action_items".`,
         `Return ONLY valid JSON with keys: {"transcript":"...","summary":"...","detected_date":"YYYY-MM-DD or null","suggested_heading":"exact name or null","new_heading_suggestion":"string or null","suggested_title":"...","action_items":["..."]}`
       ].join("\n");
 
